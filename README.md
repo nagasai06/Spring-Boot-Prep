@@ -1,7 +1,7 @@
 # Spring Boot Interview Prep – Hands-on Repo
 
-This repository is structured to **practice mid-to-senior level Spring Boot concepts**.  
-Each topic is implemented in its **own branch**, so you can quickly switch, run, and demo during interviews.
+This repository is structured to **practice Spring Boot concepts**.  
+Each topic is implemented in its **own branch**, to quickly switch, run, and demo during interviews.
 
 ---
 
