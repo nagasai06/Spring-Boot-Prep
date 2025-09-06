@@ -3,11 +3,15 @@ package com.venkata.springbootprep.Service;
 import com.venkata.springbootprep.Dto.EmployeeDto;
 import com.venkata.springbootprep.Model.EmployeeModel;
 import com.venkata.springbootprep.Repository.EmployeeRepository;
+import com.venkata.springbootprep.Specifications.EmployeeSpecs;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @RequiredArgsConstructor
 @Service
@@ -34,4 +38,28 @@ public class EmployeeService {
         return employee.stream().map(employeeMapper::fromMapper).toList();
 
     }
+
+    /*
+    For below specifications have been used to search dynamically
+    the search criteria is stored in a Map ex: firstName = john initially the specificatino is set to null the Specification.where(null) has been depricated so Specification.unrestricted() is used
+    the predicates are defined in EmployeeSpecs class.
+    The repository method findAll is called with the Spec also the employee repository extends JpaSpecificationExecutor<EmployeeModel> on top of JpaRepository
+
+     */
+    public List<EmployeeDto> searchEmployees(Map<String,String> search) {
+        Specification<EmployeeModel> specification = Specification.unrestricted();
+
+        if(StringUtils.hasLength(search.get("firstName"))){
+            specification = specification.and(EmployeeSpecs.hasFirstNameLike(search.get("firstName")));
+        }
+        if(StringUtils.hasLength(search.get("lastName"))){
+            specification=specification.and(EmployeeSpecs.hasLastNameLike(search.get("lastName")));
+        }
+        if(StringUtils.hasLength(search.get("department"))){
+            specification=specification.and(EmployeeSpecs.hasDepartment(search.get("department")));
+        }
+        var employee = employeeRepository.findAll(specification);
+        return employee.stream().map(employeeMapper::fromMapper).toList();
+    }
+
 }

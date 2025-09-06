@@ -5,12 +5,10 @@ import com.venkata.springbootprep.Service.EmployeeService;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequiredArgsConstructor
@@ -26,5 +24,11 @@ public class EmployeeController {
     @Operation(summary = "Get all employees and their respective departments", description = "N+1 problem for departments is resolved by using NamedEntityGraphs")
     public ResponseEntity<List<EmployeeDto>> searchEmployees(){
         return ResponseEntity.ok(employeeService.allEmployees());
+    }
+
+    @PostMapping("/search")
+    @Operation(summary = "Dynamic search",description = "Implemented using specifications, firstName and lastName should be in format Like, department value should be exact")
+    public ResponseEntity<List<EmployeeDto>> searchEmployees(@RequestBody Map<String,String> search){
+        return ResponseEntity.ok(employeeService.searchEmployees(search));
     }
 }
